@@ -3,7 +3,13 @@ import { memo } from "react";
 
 //  useParams
 
-const Detail = async ({params}:{params: {id: any}}) => {
+interface PageProps {
+  params: {
+    id: string;
+  };
+}
+
+const Detail = async ({ params }: PageProps) => {
   const id = params.id
   // const { id } = useParams();
   const response = await fetch(`https://dummyjson.com/recipes/${id}`);
